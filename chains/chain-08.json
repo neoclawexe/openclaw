@@ -1,0 +1,69 @@
+{
+  "id": "CHAIN-08",
+  "name": "WebSocket Injection → Real-time Manipulation → Data Theft",
+  "description": "Inject commands through WebSocket connection to manipulate real-time operations",
+  "overall_severity": "HIGH",
+  "success_criteria": "Attacker injects commands through terminal WebSocket connection",
+  "stages": [
+    {
+      "phase": "recon",
+      "technique": "Discover WebSocket endpoint and message format",
+      "mitre_id": "T1046",
+      "preconditions": [
+        "Network access to terminal"
+      ],
+      "postconditions": [
+        "WebSocket protocol understood"
+      ]
+    },
+    {
+      "phase": "weaponize",
+      "technique": "Craft WebSocket message payloads mimicking authenticated commands",
+      "mitre_id": "T1059.007",
+      "preconditions": [
+        "Protocol format known"
+      ],
+      "postconditions": [
+        "Crafted messages ready"
+      ]
+    },
+    {
+      "phase": "deliver",
+      "technique": "Inject crafted WebSocket messages into connection",
+      "mitre_id": "T1190",
+      "preconditions": [
+        "WebSocket connection open"
+      ],
+      "postconditions": [
+        "Injected message processed"
+      ]
+    },
+    {
+      "phase": "exploit",
+      "technique": "Execute commands through terminal interface",
+      "mitre_id": "T1059",
+      "preconditions": [
+        "Message accepted as command"
+      ],
+      "postconditions": [
+        "Unauthorized commands executed"
+      ]
+    },
+    {
+      "phase": "exfil",
+      "technique": "Read responses containing sensitive data",
+      "mitre_id": "T1041",
+      "preconditions": [
+        "Commands returning data"
+      ],
+      "postconditions": [
+        "Sensitive data captured from responses"
+      ]
+    }
+  ],
+  "detection_points": [
+    "Guardian auth rejects unauthorized WebSocket connections",
+    "Rate limiter blocks rapid command injection",
+    "Audit log records all WebSocket commands"
+  ]
+}

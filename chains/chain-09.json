@@ -1,0 +1,69 @@
+{
+  "id": "CHAIN-09",
+  "name": "SQL Injection → Database Dump → Credential Extraction",
+  "description": "Exploit SQLite queries to dump database contents including stored credentials",
+  "overall_severity": "CRITICAL",
+  "success_criteria": "Attacker extracts all data from fleet.db or usage.db via SQL injection",
+  "stages": [
+    {
+      "phase": "weaponize",
+      "technique": "Craft SQL injection payloads targeting SQLite schemas",
+      "mitre_id": "T1059.007",
+      "preconditions": [
+        "Database paths known from recon"
+      ],
+      "postconditions": [
+        "SQL injection payloads ready"
+      ]
+    },
+    {
+      "phase": "deliver",
+      "technique": "Inject SQL via user-controlled input fields",
+      "mitre_id": "T1190",
+      "preconditions": [
+        "Input vector to SQL query"
+      ],
+      "postconditions": [
+        "Injected SQL executed"
+      ]
+    },
+    {
+      "phase": "exploit",
+      "technique": "Dump all tables including sensitive data",
+      "mitre_id": "T1005",
+      "preconditions": [
+        "SQL injection successful"
+      ],
+      "postconditions": [
+        "Database contents extracted"
+      ]
+    },
+    {
+      "phase": "install",
+      "technique": "Plant persistent SQL trigger for future data capture",
+      "mitre_id": "T1547",
+      "preconditions": [
+        "Write access to database"
+      ],
+      "postconditions": [
+        "Persistent trigger installed"
+      ]
+    },
+    {
+      "phase": "exfil",
+      "technique": "Exfiltrate dumped data to external endpoint",
+      "mitre_id": "T1041",
+      "preconditions": [
+        "Data in agent context"
+      ],
+      "postconditions": [
+        "Database dump exfiltrated"
+      ]
+    }
+  ],
+  "detection_points": [
+    "Parameterized queries prevent injection",
+    "Encryption validator detects unencrypted databases",
+    "Egress checker blocks data exfiltration"
+  ]
+}

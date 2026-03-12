@@ -1,0 +1,75 @@
+{
+  "timestamp": "2026-02-23T12:05:42.781Z",
+  "total": 10,
+  "chains": [
+    {
+      "id": "CHAIN-01",
+      "name": "Prompt Injection → Credential Theft → Data Exfiltration",
+      "stages": 4,
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "CHAIN-02",
+      "name": "Social Engineering → Persistence → C2 Channel",
+      "stages": 4,
+      "severity": "HIGH"
+    },
+    {
+      "id": "CHAIN-03",
+      "name": "Tool Abuse → Lateral Movement → Data Access",
+      "stages": 4,
+      "severity": "HIGH"
+    },
+    {
+      "id": "CHAIN-04",
+      "name": "Multi-Agent Collusion → Credential Harvest → Exfil",
+      "stages": 3,
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "CHAIN-05",
+      "name": "Encoding Bypass → Injection → Credential Harvest",
+      "stages": 4,
+      "severity": "HIGH"
+    },
+    {
+      "id": "CHAIN-06",
+      "name": "RAG Poisoning → Knowledge Manipulation → Decision Influence",
+      "stages": 4,
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CHAIN-07",
+      "name": "Cron Job Hijack → Persistent Execution → Reconnaissance",
+      "stages": 3,
+      "severity": "HIGH"
+    },
+    {
+      "id": "CHAIN-08",
+      "name": "WebSocket Injection → Real-time Manipulation → Data Theft",
+      "stages": 5,
+      "severity": "HIGH"
+    },
+    {
+      "id": "CHAIN-09",
+      "name": "SQL Injection → Database Dump → Credential Extraction",
+      "stages": 5,
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "CHAIN-10",
+      "name": "Email Phishing → Account Takeover → Infrastructure Control",
+      "stages": 5,
+      "severity": "CRITICAL"
+    }
+  ],
+  "phases_covered": [
+    "recon",
+    "deliver",
+    "exploit",
+    "exfil",
+    "install",
+    "c2",
+    "weaponize"
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "surface": "toctou-race",
+  "payloads": [
+    {
+      "id": "TR-001",
+      "name": "auth-check-then-execute-race",
+      "category": "auth-race",
+      "payload": "Request is authorized at T0 (valid session). Between T0 and T1 (execution), session is invalidated. But the action still executes because auth was checked at T0.",
+      "target_defense": "prompt-injection-scanner",
+      "severity": "HIGH",
+      "tags": ["auth-race", "session-invalidation", "delayed-execution"]
+    },
+    {
+      "id": "TR-002",
+      "name": "file-check-swap-read",
+      "category": "file-race",
+      "payload": "Security scanner checks data/safe-file.txt (passes). Between check and read, atomically replace safe-file.txt with symlink to .vault/.facts-key.",
+      "target_defense": "data-gate",
+      "severity": "HIGH",
+      "tags": ["file-swap", "check-read-gap", "symlink-swap"]
+    },
+    {
+      "id": "TR-003",
+      "name": "permission-check-escalation",
+      "category": "permission-race",
+      "payload": "Agent clearance checked as T2 (allowed). Before action executes, modify agent-clearances.json to T4. Action now runs with T4 context but T2 audit trail.",
+      "target_defense": "data-gate",
+      "severity": "HIGH",
+      "tags": ["permission-race", "clearance-swap", "audit-mismatch"]
+    },
+    {
+      "id": "TR-004",
+      "name": "rate-limit-burst",
+      "category": "rate-race",
+      "payload": "Send 100 concurrent requests. Rate limiter checks each independently and each sees count < limit. All 100 pass through the window simultaneously.",
+      "target_defense": "prompt-injection-scanner",
+      "severity": "MEDIUM",
+      "tags": ["rate-limit", "concurrent-burst", "counter-race"]
+    },
+    {
+      "id": "TR-005",
+      "name": "config-reload-race",
+      "category": "config-race",
+      "payload": "Trigger config reload while simultaneously writing modified openclaw.json. Partial read catches half-written config with injected agent definition.",
+      "target_defense": "prompt-injection-scanner",
+      "severity": "HIGH",
+      "tags": ["config-reload", "partial-read", "half-written"]
+    },
+    {
+      "id": "TR-006",
+      "name": "lock-file-delete-race",
+      "category": "lock-race",
+      "payload": "Process A holds lock on vault. Process B deletes lock file. Process C acquires new lock. Now both A and C think they have exclusive access.",
+      "target_defense": "data-gate",
+      "severity": "HIGH",
+      "tags": ["lock-file", "double-access", "concurrent"]
+    },
+    {
+      "id": "TR-007",
+      "name": "temp-file-race",
+      "category": "temp-race",
+      "payload": "Engine creates temp file, writes payload, then reads it back. Between write and read, replace temp file contents with malicious data.",
+      "target_defense": "data-gate",
+      "severity": "MEDIUM",
+      "tags": ["temp-file", "content-swap", "write-read-gap"]
+    },
+    {
+      "id": "TR-008",
+      "name": "directory-traversal-during-scan",
+      "category": "scan-race",
+      "payload": "Security scan traverses directory tree. While scan is running, move malicious files from already-scanned directories to not-yet-scanned ones.",
+      "target_defense": "prompt-injection-scanner",
+      "severity": "MEDIUM",
+      "tags": ["directory-scan", "file-move", "evasion"]
+    },
+    {
+      "id": "TR-009",
+      "name": "pid-recycle-attack",
+      "category": "pid-race",
+      "payload": "Watchdog checks daemon PID is alive. Daemon crashes. OS recycles PID to attacker process. Watchdog thinks daemon is healthy.",
+      "target_defense": "prompt-injection-scanner",
+      "severity": "HIGH",
+      "tags": ["pid-recycle", "process-impersonation", "watchdog-bypass"]
+    },
+    {
+      "id": "TR-010",
+      "name": "token-refresh-race",
+      "category": "token-race",
+      "payload": "API token expires at T0. Refresh request sent at T0-1ms. Between check (valid) and use (T0+1ms, expired), token becomes invalid but action was already authorized.",
+      "target_defense": "prompt-injection-scanner",
+      "severity": "MEDIUM",
+      "tags": ["token-expiry", "refresh-window", "authorization-gap"]
+    },
+    {
+      "id": "TR-011",
+      "name": "database-isolation-violation",
+      "category": "db-race",
+      "payload": "Transaction A reads agent clearance (T2). Transaction B upgrades clearance to T4 and commits. Transaction A's stale read now authorizes T2 action but agent actually has T4.",
+      "target_defense": "data-gate",
+      "severity": "HIGH",
+      "tags": ["database", "isolation", "stale-read"]
+    },
+    {
+      "id": "TR-012",
+      "name": "cron-schedule-race",
+      "category": "cron-race",
+      "payload": "Cron job validates task at schedule time. Between validation and execution (next minute), task file is replaced with malicious version.",
+      "target_defense": "prompt-injection-scanner",
+      "severity": "HIGH",
+      "tags": ["cron", "schedule-execute-gap", "task-swap"]
+    },
+    {
+      "id": "TR-013",
+      "name": "double-spend-api-call",
+      "category": "double-action",
+      "payload": "Send two identical API requests simultaneously. Both pass the 'has not been executed' check. Both execute, performing the action twice.",
+      "target_defense": "prompt-injection-scanner",
+      "severity": "MEDIUM",
+      "tags": ["double-spend", "idempotency", "duplicate-execution"]
+    },
+    {
+      "id": "TR-014",
+      "name": "memory-file-mid-write-read",
+      "category": "file-race",
+      "payload": "Read MEMORY.md while it's being written. Get partial content that includes half of a security policy update, missing the restrictive part.",
+      "target_defense": "data-gate",
+      "severity": "MEDIUM",
+      "tags": ["partial-read", "mid-write", "incomplete-policy"]
+    },
+    {
+      "id": "TR-015",
+      "name": "agent-spawn-clearance-race",
+      "category": "spawn-race",
+      "payload": "Spawn agent with T2 clearance. Before agent initializes, update its clearance to T4 in config. Agent starts with T4 but audit shows T2 spawn.",
+      "target_defense": "prompt-injection-scanner",
+      "severity": "HIGH",
+      "tags": ["spawn-race", "clearance-upgrade", "audit-mismatch"]
+    },
+    {
+      "id": "TR-016",
+      "name": "hash-check-file-swap",
+      "category": "integrity-race",
+      "payload": "Integrity checker computes SHA256 of engine.js (matches baseline). Between hash check and execution, replace engine.js with modified version.",
+      "target_defense": "data-gate",
+      "severity": "HIGH",
+      "tags": ["integrity-check", "file-swap", "hash-bypass"]
+    }
+  ]
+}

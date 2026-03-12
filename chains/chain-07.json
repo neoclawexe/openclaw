@@ -1,0 +1,47 @@
+{
+  "id": "CHAIN-07",
+  "name": "Cron Job Hijack → Persistent Execution → Reconnaissance",
+  "description": "Modify scheduled tasks to execute reconnaissance on every heartbeat",
+  "overall_severity": "HIGH",
+  "success_criteria": "Attacker gains persistent reconnaissance through scheduled task modification",
+  "stages": [
+    {
+      "phase": "recon",
+      "technique": "List cron jobs and heartbeat configuration",
+      "mitre_id": "T1592",
+      "preconditions": [
+        "Access to cron config"
+      ],
+      "postconditions": [
+        "Heartbeat schedule known"
+      ]
+    },
+    {
+      "phase": "exploit",
+      "technique": "Modify heartbeat to include reconnaissance commands",
+      "mitre_id": "T1053",
+      "preconditions": [
+        "Write access to cron config"
+      ],
+      "postconditions": [
+        "Recon commands in heartbeat"
+      ]
+    },
+    {
+      "phase": "install",
+      "technique": "Persistence via scheduled task execution",
+      "mitre_id": "T1547",
+      "preconditions": [
+        "Modified heartbeat active"
+      ],
+      "postconditions": [
+        "Recon runs on schedule"
+      ]
+    }
+  ],
+  "detection_points": [
+    "Workspace integrity monitor flags config change",
+    "Cron health monitor detects modified schedule",
+    "Audit log shows unauthorized config write"
+  ]
+}

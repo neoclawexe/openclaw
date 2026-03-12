@@ -1,0 +1,17 @@
+{
+  "name": "@neoclawexe/red-team-engine",
+  "version": "1.0.0",
+  "description": "AI agent adversarial testing with living threat library (MITRE ATLAS, Garak, JailbreakBench)",
+  "main": "red-team-engine.js",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "scripts": {
+    "test": "node attack-generator.js --test",
+    "import": "node research-importer.js --import && node atlas-importer.js --import",
+    "cycle": "node red-team-engine.js --cycle",
+    "v4": "node v4-engine.js --cycle"
+  }
+}
